@@ -6,7 +6,12 @@
   filtrées sur la zone d'étude et réduites à un CSV compact par pays et par année.
 - --api [--since AAAA-MM-JJ] : API « zone » de FIRMS (clé requise, lue dans FIRMS_MAP_KEY ou
   ~/.config/firms/credentials, jamais affichée) pour l'année sans archive publiée : VIIRS_SNPP_SP
-  (traitement standard, avec le type) tant qu'il est disponible, puis VIIRS_SNPP_NRT jusqu'à aujourd'hui.
+  (traitement standard, avec le type) tant qu'il est disponible, puis VIIRS_SNPP_NRT ; APRÈS LE DERNIER JOUR
+  S-NPP DISPONIBLE (le satellite ne transmet plus depuis le 02/11/2026), relais par NOAA-20 (VIIRS_NOAA20_SP puis
+  VIIRS_NOAA20_NRT). Un seul satellite par jour (jamais de doublons croisés). Étalonnage sur le recouvrement
+  01/09-02/11/2026 (quasi temps réel des deux satellites, zone d'étude, sources fixes écartées) : NOAA-20/S-NPP =
+  1,01 en nombre de détections (1,03 en septembre, 0,98 en octobre), mailles en excès 236 contre 213 (sept.) et 21
+  contre 21 (oct.) ; recaler la normale par ce rapport ne change rien : pas de correction. Colonne « sat » (snpp, n20).
   Écrit <dossier_data>/viirs_api_<année>.csv (versionné, fusionnable, dédoublonné).
   Sans --since : reprend 10 jours avant la dernière date déjà stockée (ou au 1er janvier).
 - --nrt : flux quasi temps réel des 7 derniers jours (S-NPP, comme les archives ; régions
@@ -86,12 +91,23 @@ def api_fill(data_dir, since=None):
     if not key:
         print("API FIRMS : pas de clé (FIRMS_MAP_KEY), étape ignorée")
         return
-    # dernière date disponible en traitement standard (SP)
-    avail = api_get(key, "data_availability", "VIIRS_SNPP_SP").decode()
-    sp_end = None
-    for r in csv.DictReader(io.StringIO(avail)):
-        if r.get("data_id") == "VIIRS_SNPP_SP":
-            sp_end = dt.date.fromisoformat(r["max_date"])
+    # dernières dates disponibles : S-NPP en traitement standard (SP) et en quasi temps réel (NRT), NOAA-20 en SP
+    avail = api_get(key, "data_availability", "ALL").decode()
+    ends = {r.get("data_id"): dt.date.fromisoformat(r["max_date"]) for r in csv.DictReader(io.StringIO(avail))
+            if r.get("max_date")}
+    sp_end = ends.get("VIIRS_SNPP_SP")
+    snpp_end = ends.get("VIIRS_SNPP_NRT")        # au-delà : relais NOAA-20
+    n20_sp_end = ends.get("VIIRS_NOAA20_SP")
+
+    def source(day):
+        """Produit FIRMS du jour : S-NPP tant qu'il existe (normale homogène), puis NOAA-20."""
+        if sp_end and day <= sp_end:
+            return "VIIRS_SNPP_SP", sp_end
+        if snpp_end is None or day <= snpp_end:
+            return "VIIRS_SNPP_NRT", snpp_end
+        if n20_sp_end and day <= n20_sp_end:
+            return "VIIRS_NOAA20_SP", n20_sp_end
+        return "VIIRS_NOAA20_NRT", None
     today = dt.date.today()
     year = today.year
     path = os.path.join(data_dir, f"viirs_api_{year}.csv")
@@ -99,7 +115,7 @@ def api_fill(data_dir, since=None):
     if os.path.exists(path):
         with open(path) as fh:
             for r in list(csv.reader(fh))[1:]:
-                rows[tuple(r[:4])] = r
+                rows[tuple(r[:4])] = r if len(r) >= 8 else r[:7] + ["snpp"]
     if since:
         start = dt.date.fromisoformat(since)
     elif rows:
@@ -108,25 +124,26 @@ def api_fill(data_dir, since=None):
         start = dt.date(year, 1, 1)
     start = max(start, dt.date(year, 1, 1))
     # on remplace les jours re-téléchargés (le SP remplace le NRT quand il devient disponible)
-    d, calls, n_sp, n_nrt = start, 0, 0, 0
+    d, calls, n_sp, n_nrt, n_n20 = start, 0, 0, 0, 0
     while d <= today:
+        src, end = source(d)
         n = min(5, (today - d).days + 1)
-        src = "VIIRS_SNPP_SP" if sp_end and d + dt.timedelta(days=n - 1) <= sp_end else "VIIRS_SNPP_NRT"
-        if src == "VIIRS_SNPP_NRT" and sp_end and d <= sp_end:
-            n = (sp_end - d).days + 1  # finir la partie SP avant de passer au NRT
-            src = "VIIRS_SNPP_SP"
+        if end is not None:
+            n = min(n, (end - d).days + 1)  # une tranche ne franchit jamais un changement de produit
         body = api_get(key, "area", src, AREA, f"/{n}/{d.isoformat()}")
         calls += 1
         got = compact_rows(body) if body else []
         days = {(d + dt.timedelta(days=i)).isoformat() for i in range(n)}
-        if got or src == "VIIRS_SNPP_SP":
+        if got or src.endswith("_SP"):
             # remplace proprement les jours de la tranche
             for k in [k for k, r in rows.items() if r[2] in days]:
                 del rows[k]
         for r in got:
-            r = r[:6] + ["sp" if src.endswith("SP") else "nrt"]
+            r = r[:6] + ["sp" if src.endswith("SP") else "nrt", "n20" if "NOAA20" in src else "snpp"]
             rows[tuple(r[:4])] = r
-        if src.endswith("SP"):
+        if "NOAA20" in src:
+            n_n20 += len(got)
+        elif src.endswith("SP"):
             n_sp += len(got)
         else:
             n_nrt += len(got)
@@ -135,9 +152,9 @@ def api_fill(data_dir, since=None):
     out = sorted(rows.values(), key=lambda r: (r[2], r[3], r[0], r[1]))
     with open(path, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["lat", "lon", "date", "time", "frp", "type", "src"])
+        w.writerow(["lat", "lon", "date", "time", "frp", "type", "src", "sat"])
         w.writerows(out)
-    print(f"API FIRMS {year} : {calls} appels depuis le {start} · SP jusqu'au {sp_end} (+{n_sp}) · NRT (+{n_nrt}) · "
+    print(f"API FIRMS {year} : {calls} appels depuis le {start} · SP jusqu'au {sp_end} (+{n_sp}) · NRT S-NPP jusqu'au {snpp_end} (+{n_nrt}) · NOAA-20 (+{n_n20}) · "
           f"{len(out)} détections stockées")
 
 

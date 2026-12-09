@@ -763,6 +763,15 @@ FRONT_LOTS = [x.strip() for x in FRONT_VIEWS.split(",") if x.strip()]
 PARTS = os.path.join(ROOT, "parts")
 
 
+
+def month_idx(months, ym):
+    """Indice du mois « AAAA-MM » dans la liste des mois (site/data.js). Un mois absent parce que plus récent que la
+    dernière détection de feux (data.js en retard : panne S-NPP de novembre 2026, ou le 1er d'un mois) donne
+    len(months) : « après la fin ». Les couches au mois (UCDP, pertes, présence) y sont vides (.get(mi, [])) et la
+    voie stricte (mi − 1) retombe sur le dernier mois publié ; LocalBand.bounds(t) prend la dernière bande ≤ t.
+    Sans cela, tout pas récent tombé dans un mois sans feux faisait planter le lot (ValueError, 02/12/2026)."""
+    return months.index(ym) if ym in months else (len(months) if ym > months[-1] else months.index(ym))
+
 class WindowLayers:
     """Indicateurs de combat d'un pas récent : fenêtre glissante de WINDOW_DAYS jours finissant à la date du pas.
     Feux : détections des mailles en excès (site/data.js, datées au jour), moins la normale de la maille au prorata
@@ -814,7 +823,7 @@ class WindowLayers:
         et une bande d'incertitude ~10× trop sensible aux feux sur ces pas (cause racine du contrôle des flèches désactivé).
         strict (historique infra-mensuel, HIST) : UCDP et pertes du DERNIER MOIS ÉCOULÉ (publiés au mois : le mois en cours
         n'est pas connu à la date de la décade) ; sinon : UCDP et pertes du mois de la date."""
-        mi = self.months.index(date.strftime("%Y-%m")) - (1 if strict else 0)
+        mi = month_idx(self.months, date.strftime("%Y-%m")) - (1 if strict else 0)
         _, pres, _, ucdp = self.layers
         pu = [(lon, lat, 3.0) for d, lon, lat in self.claims if date - dt.timedelta(days=75) < d <= date + dt.timedelta(days=45)]
         fires = [(x, y, w * 0.1) for x, y, w in self.fires(date)]
@@ -824,7 +833,7 @@ class WindowLayers:
         """Indicateurs bruts du nowcast pour le pas : feux (fenêtre), UCDP (mois), pertes (mois), sur la grille.
         strict (décades) : UCDP et pertes du dernier mois écoulé."""
         import numpy as np
-        mi = self.months.index(date.strftime("%Y-%m")) - (1 if strict else 0)
+        mi = month_idx(self.months, date.strftime("%Y-%m")) - (1 if strict else 0)
         _, pres, _, ucdp = self.layers
         grids = []
         for pts in (self.fires(date), ucdp.get(mi, []), pres.get(mi, [])):
@@ -3464,7 +3473,7 @@ def main():
         for m in frames:
             if m not in qstore[f]:
                 continue
-            t = months.index(m if len(m) == 7 else m[:7])
+            t = months.index(m) if len(m) == 7 else month_idx(months, m[:7])
             p0 = np.frombuffer(qstore[f][m], np.uint8).astype(np.float32) / 63
             p1 = lb.remap(p0, t, ("lbr", f, m))
             qstore[f][m] = bytes(np.clip(np.round(p1 * 63), 0, 63).astype(np.uint8).tolist())

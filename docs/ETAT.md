@@ -1345,6 +1345,20 @@ centres de Kharkiv, Zaporijjia, Soumy, Dnipro, Poltava (≤ 8 %) et sur le saill
     (H = 2 mois, fenêtres 24 / 36 mois, demi-vies), filtre temporel au pas ; réglage 2022-24, gel 2025-26, placebo,
     anti-perroquet, comparaison avec la v3 mensuelle ; budget CI ≤ 60 min (sinon poids réappris moins souvent).
     ~150 sites de calcul de temps à convertir dans `scripts/fusion/`. Puis direction et ampleur.
+- **09/12/2026 — Panne S-NPP : relais NOAA-20 + rustine du front (accord de l'utilisateur, « oui les deux »).**
+  Constat : `VIIRS_SNPP_NRT` s'arrête au 02/11/2026 (FIRMS data_availability) ; data.js figé (`lastDay` 2026-11-02,
+  mois jusqu'à 2026-11). Le 02/12, le premier pas récent tombé en décembre a fait planter 9 lots front sur 10
+  (`ValueError: '2026-12' is not in list`, `WindowLayers.get`) : carte du front figée au 01/12, feux au 02/11.
+  (1) `build_front.py` : `month_idx()` — un mois plus récent que la dernière détection donne `len(months)` (couches au
+  mois vides, voie stricte sur le dernier mois publié, `LocalBand.bounds` prend la dernière bande ≤ t). Rustine gardée
+  en permanence (le même cas revient le 1er de chaque mois si les feux ont un jour de retard).
+  (2) `fetch.py` : après le dernier jour S-NPP disponible, `VIIRS_NOAA20_SP` puis `VIIRS_NOAA20_NRT` ; un seul satellite
+  par jour, tranches coupées au changement de produit ; colonne `sat` (snpp, n20) dans `data/viirs_api_<année>.csv`.
+  Étalonnage sur le recouvrement 01/09-02/11/2026 (NRT des deux, zone, sources fixes écartées) : NOAA-20/S-NPP = 1,01
+  (sept. 1,03 ; oct. 0,98) ; mailles en excès 236/213 (sept.), 21/21 (oct.) ; recaler la normale par ce rapport ne
+  change rien (Jaccard 0,58 → 0,58) ⇒ pas de correction. Le trou de mai 2026 (panne S-NPP passagère) reste vide.
+  Tests locaux (VIINA à jour) : lots sans_wiki et vues OK jusqu'au 08/12 ; build.py : 59 mois, dernière détection 08/12.
+
 ---
 
 ## 7. Signaux testés
@@ -1846,6 +1860,8 @@ Infrastructures (de loin en loin) : `python3 scripts/fetch_infra.py <brut>` puis
   rétroactives de la liste officielle) doit être restreinte ou rejouée.
 - **`grid.R`** : ne jamais nommer `R` une variable locale dans `build_front.py` (rayon terrestre).
 - **Variables numpy** dans `json.dumps` : `default=` déjà prévu.
+- **Satellite des feux** : S-NPP muet depuis le 02/11/2026, relais NOAA-20 (`fetch.py`) ; ne jamais mêler deux
+  satellites le même jour (la clé de dédoublonnage lat/lon/date/heure ne voit pas les doublons croisés).
 
 ---
 ## TODO — Secteur de SOUMY / frontière nord (noté le 18/11/2026)
