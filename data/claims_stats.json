@@ -15,18 +15,18 @@
   "taux_rejet_localites": 0.476
  },
  "gsua": {
-  "mentions": 5730,
-  "introuvable": 3422,
+  "mentions": 5737,
+  "introuvable": 3425,
   "ambigu": 575,
   "loin du front": 176,
-  "géocodé": 1185,
-  "hors oblast cité": 311,
+  "géocodé": 1188,
+  "hors oblast cité": 312,
   "incohérent": 4,
   "hors Russie": 5,
   "Russie : ambigu ou introuvable": 52,
   "géocodé (Russie)": 6,
-  "annonces": 871,
+  "annonces": 873,
   "taux_rejet": 0.793,
-  "taux_rejet_localites": 0.474
+  "taux_rejet_localites": 0.473
  }
 }
