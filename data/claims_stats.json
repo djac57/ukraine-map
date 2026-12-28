@@ -1,22 +1,22 @@
 {
  "modru": {
-  "mentions": 9193,
+  "mentions": 9197,
   "introuvable": 3918,
   "hors oblast cité": 989,
-  "géocodé": 2711,
+  "géocodé": 2715,
   "ambigu": 1281,
   "loin du front": 169,
   "hors Russie": 27,
   "incohérent": 13,
   "Russie : ambigu ou introuvable": 85,
   "géocodé (Russie)": 56,
-  "annonces": 1648,
+  "annonces": 1651,
   "taux_rejet": 0.705,
   "taux_rejet_localites": 0.475
  },
  "gsua": {
-  "mentions": 5763,
-  "introuvable": 3436,
+  "mentions": 5766,
+  "introuvable": 3439,
   "ambigu": 583,
   "loin du front": 178,
   "géocodé": 1193,
