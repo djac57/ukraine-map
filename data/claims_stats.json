@@ -1,32 +1,32 @@
 {
  "modru": {
-  "mentions": 9197,
-  "introuvable": 3918,
-  "hors oblast cité": 989,
-  "géocodé": 2715,
+  "mentions": 9211,
+  "introuvable": 3924,
+  "hors oblast cité": 991,
+  "géocodé": 2721,
   "ambigu": 1281,
   "loin du front": 169,
   "hors Russie": 27,
   "incohérent": 13,
   "Russie : ambigu ou introuvable": 85,
   "géocodé (Russie)": 56,
-  "annonces": 1651,
+  "annonces": 1654,
   "taux_rejet": 0.705,
-  "taux_rejet_localites": 0.475
+  "taux_rejet_localites": 0.474
  },
  "gsua": {
-  "mentions": 5766,
-  "introuvable": 3439,
-  "ambigu": 583,
-  "loin du front": 178,
-  "géocodé": 1193,
-  "hors oblast cité": 312,
-  "incohérent": 4,
+  "mentions": 6079,
+  "introuvable": 3638,
+  "ambigu": 608,
+  "loin du front": 184,
+  "géocodé": 1259,
+  "hors oblast cité": 327,
+  "incohérent": 5,
   "hors Russie": 5,
-  "Russie : ambigu ou introuvable": 52,
+  "Russie : ambigu ou introuvable": 53,
   "géocodé (Russie)": 6,
-  "annonces": 877,
+  "annonces": 907,
   "taux_rejet": 0.793,
-  "taux_rejet_localites": 0.474
+  "taux_rejet_localites": 0.472
  }
 }

@@ -115,11 +115,16 @@ date,geonameid,nom,lat,lon,source
 2022-08-13,690823,Vuhledar,47.78031,37.25064,État-major ukrainien
 2022-08-13,697866,Pavlivka,47.75598,37.21822,État-major ukrainien
 2022-08-15,706448,Kherson,46.63695,32.61458,État-major ukrainien
+2022-08-18,695347,Khersonske,46.40787,34.87332,État-major ukrainien
+2022-08-18,707244,Kakhovka,46.81601,33.47862,État-major ukrainien
 2022-08-20,691084,Tsyrkuny,50.09264,36.36223,État-major ukrainien
 2022-08-21,706448,Kherson,46.63695,32.61458,État-major ukrainien
 2022-09-01,8669030,Mala Rohan,49.93784,36.4894,État-major ukrainien
 2022-09-04,688689,Vysokopillya,47.4893,33.53056,État-major ukrainien
+2022-09-04,693468,Sloviansk,48.84974,37.59739,État-major ukrainien
 2022-09-04,707715,Ozerne,48.89777,37.90947,État-major ukrainien
+2022-09-04,713408,Andriivske,47.35356,36.06978,État-major ukrainien
+2022-09-05,688689,Vysokopillya,47.4893,33.53056,État-major ukrainien
 2022-09-06,10179990,Ukrainske,46.67208,34.65582,État-major ukrainien
 2022-09-06,688689,Vysokopillya,47.4893,33.53056,État-major ukrainien
 2022-09-06,699027,Novovoznesenske,47.43126,33.60155,État-major ukrainien
@@ -127,13 +132,17 @@ date,geonameid,nom,lat,lon,source
 2022-09-07,710590,Chervonaya Gusarovka,49.39245,36.87833,État-major ukrainien
 2022-09-07,712723,Bairak,49.41566,36.83533,État-major ukrainien
 2022-09-07,8669056,Ukrainske,49.66206,36.45287,État-major ukrainien
+2022-09-08,688689,Vysokopillya,47.4893,33.53056,État-major ukrainien
 2022-09-08,689969,Verbivka,49.487,36.83002,État-major ukrainien
+2022-09-08,693468,Sloviansk,48.84974,37.59739,État-major ukrainien
 2022-09-08,694137,Shevchenkove,49.69524,37.17513,État-major ukrainien
 2022-09-08,694268,Shchurivka,49.39608,36.93358,État-major ukrainien
 2022-09-08,706476,Kharkivske,47.74542,38.55957,État-major ukrainien
 2022-09-08,707292,Izium,49.20697,37.27679,État-major ukrainien
+2022-09-08,707715,Ozerne,48.89777,37.90947,État-major ukrainien
 2022-09-08,711585,Borshchivka,49.50286,36.9705,État-major ukrainien
 2022-09-08,712926,Balakliia,49.45595,36.84433,État-major ukrainien
+2022-09-08,806442,Kutuzivka,50.04274,36.46799,État-major ukrainien
 2022-09-08,8661759,Blahodativka,49.67903,37.54048,État-major ukrainien
 2022-09-09,703656,Kupiansk,49.71003,37.61581,État-major ukrainien
 2022-09-09,707292,Izium,49.20697,37.27679,État-major ukrainien
@@ -147,22 +156,34 @@ date,geonameid,nom,lat,lon,source
 2022-09-10,712926,Balakliia,49.45595,36.84433,État-major ukrainien
 2022-09-10,8669056,Ukrainske,49.66206,36.45287,État-major ukrainien
 2022-09-11,690168,Velyki Khutory,49.81354,37.19731,État-major ukrainien
+2022-09-11,692118,Svatove,49.40719,38.15362,État-major ukrainien
 2022-09-11,694268,Shchurivka,49.39608,36.93358,État-major ukrainien
 2022-09-11,698564,Vilkhuvatka,49.42034,36.93993,État-major ukrainien
+2022-09-11,703072,Lyman,49.34521,38.94361,État-major ukrainien
+2022-09-11,703656,Kupiansk,49.71003,37.61581,État-major ukrainien
+2022-09-11,704138,Kreminna,49.0495,38.21893,État-major ukrainien
+2022-09-11,705175,Kindrashivka,49.76944,37.5825,État-major ukrainien
 2022-09-11,707292,Izium,49.20697,37.27679,État-major ukrainien
 2022-09-11,708670,Hnylytsa Persha,50.03866,37.2042,État-major ukrainien
 2022-09-11,710590,Chervonaya Gusarovka,49.39245,36.87833,État-major ukrainien
+2022-09-11,711757,Velyki Prokhody,50.20159,36.33304,État-major ukrainien
+2022-09-11,711802,Velyka Komyshuvakha,49.10364,36.99492,État-major ukrainien
 2022-09-11,712723,Bairak,49.41566,36.83533,État-major ukrainien
+2022-09-11,806548,Varvarivka,50.19027,36.72151,État-major ukrainien
 2022-09-12,688689,Vysokopillya,47.4893,33.53056,État-major ukrainien
+2022-09-12,692016,Svyatogorsk,49.04101,37.57194,État-major ukrainien
 2022-09-12,692215,Sukhyi Stavok,47.15869,33.1041,État-major ukrainien
 2022-09-12,699027,Novovoznesenske,47.43126,33.60155,État-major ukrainien
 2022-09-12,703656,Kupiansk,49.71003,37.61581,État-major ukrainien
 2022-09-12,707292,Izium,49.20697,37.27679,État-major ukrainien
 2022-09-12,707441,Myroliubivka,47.40758,33.65179,État-major ukrainien
 2022-09-12,712586,Bilohirka,47.19931,33.13703,État-major ukrainien
+2022-09-13,6724780,Hlyboke,50.25661,36.42519,État-major ukrainien
 2022-09-13,687685,Zaporizke,46.85666,33.93789,État-major ukrainien
 2022-09-13,692118,Svatove,49.40719,38.15362,État-major ukrainien
+2022-09-13,692451,Strilecha,50.30106,36.39886,État-major ukrainien
 2022-09-13,7022691,Marchenka,46.53296,33.36342,État-major ukrainien
+2022-09-13,702989,Lyptsi,50.20366,36.40774,État-major ukrainien
 2022-09-13,704138,Kreminna,49.0495,38.21893,État-major ukrainien
 2022-09-13,706448,Kherson,46.63695,32.61458,État-major ukrainien
 2022-09-13,706587,Kozacha Lopan,50.33212,36.19823,État-major ukrainien
@@ -403,6 +424,8 @@ date,geonameid,nom,lat,lon,source
 2022-11-16,706448,Kherson,46.63695,32.61458,État-major ukrainien
 2022-11-17,706448,Kherson,46.63695,32.61458,État-major ukrainien
 2022-11-18,706448,Kherson,46.63695,32.61458,État-major ukrainien
+2022-11-18,706483,Kharkiv,49.98081,36.25272,État-major ukrainien
+2022-11-19,7045112,Peremoha,46.47426,34.42519,État-major ukrainien
 2022-11-19,706448,Kherson,46.63695,32.61458,État-major ukrainien
 2022-11-21,710750,Cherneshchyna,49.31408,37.84981,État-major ukrainien
 2022-11-22,702318,Makiivka,49.21967,37.98112,État-major ukrainien
@@ -569,8 +592,13 @@ date,geonameid,nom,lat,lon,source
 2023-09-09,710671,Chorne,50.22167,37.43921,État-major ukrainien
 2023-09-10,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
 2023-09-11,713122,Avdiyivka,48.13989,37.74255,État-major ukrainien
+2023-09-11,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
+2023-09-12,692016,Svyatogorsk,49.04101,37.57194,État-major ukrainien
+2023-09-13,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
 2023-09-14,713174,Bakhmut,48.59441,37.99983,État-major ukrainien
+2023-09-14,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
 2023-09-15,705666,Klyshchiivka,48.53001,37.96052,État-major ukrainien
+2023-09-15,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
 2023-09-16,9115288,Bakhmutske,48.66196,38.10071,État-major ukrainien
 2023-09-17,705666,Klyshchiivka,48.53001,37.96052,État-major ukrainien
 2023-09-17,713174,Bakhmut,48.59441,37.99983,État-major ukrainien
@@ -700,6 +728,7 @@ date,geonameid,nom,lat,lon,source
 2025-02-01,690823,Vuhledar,47.78031,37.25064,État-major ukrainien
 2025-02-01,694677,Selydove,48.14708,37.30032,État-major ukrainien
 2025-02-05,687685,Zaporizke,46.85666,33.93789,État-major ukrainien
+2025-02-05,809452,Kuban,49.6513,39.02931,État-major ukrainien
 2025-02-15,702631,Lukashivka,50.44926,35.56608,État-major ukrainien
 2025-03-23,810714,Nadiia,49.37221,37.92772,État-major ukrainien
 2025-03-28,695475,Romanivske,47.38047,36.03327,État-major ukrainien
@@ -874,5 +903,6 @@ date,geonameid,nom,lat,lon,source
 2026-12-15,693068,Sotnytskyi Kozachok,50.43143,35.92508,État-major ukrainien
 2026-12-21,706939,Komyshuvakha,47.88882,36.59065,État-major ukrainien
 2026-12-21,708534,Novoliubivka,49.15581,37.94938,État-major ukrainien
+2026-12-21,712613,Bilytske,48.40642,37.18111,État-major ukrainien
 2026-12-21,9112904,Filiia,48.08528,36.75102,État-major ukrainien
 2026-12-22,712613,Bilytske,48.40642,37.18111,État-major ukrainien
